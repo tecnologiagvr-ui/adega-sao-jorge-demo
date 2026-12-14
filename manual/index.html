@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual do sistema · Adega São Jorge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --escuro: #1b1918;
+  --escuro2: #262321;
+  --claro: #f4f0ea;
+  --claro2: #ece6dc;
+  --cartao: #fbf8f3;
+  --borda: #e2dacd;
+  --tinta: #1f1c1a;
+  --suave: #6b635b;
+  --laranja: #f7931e;
+  --laranja-forte: #b85c06;
+  --verde: #1e8a3c;
+  --vermelho: #c9302c;
+  --azul: #2c5a92;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: #8a8580; font-family: 'DM Sans', system-ui, sans-serif; color: var(--tinta); }
+
+/* Cada página = um slide 16:9 de 1280×720 */
+.slide {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  margin: 24px auto;
+  padding: 72px 84px 96px;
+  overflow: hidden;
+  background: var(--claro);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  page-break-after: always;
+  break-after: page;
+}
+.slide.bege { background: var(--claro2); }
+.slide.escuro { background: var(--escuro); color: #f4efe8; }
+@page { size: 1280px 720px; margin: 0; }
+@media print {
+  body { background: none; zoom: 1 !important; }
+  .slide { margin: 0; box-shadow: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+.rotulo { font-size: 15px; font-weight: 600; letter-spacing: 2.4px; text-transform: uppercase; color: var(--laranja-forte); margin: 0 0 14px; }
+.escuro .rotulo { color: var(--laranja); }
+h1, h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 400; margin: 0; letter-spacing: -0.5px; }
+h1 { font-size: 92px; line-height: 1; }
+h1 em, h2 em { font-style: italic; color: var(--laranja); }
+h2 { font-size: 46px; line-height: 1.1; max-width: 1000px; }
+.slide:not(.escuro) h2 em { color: var(--laranja-forte); }
+p { margin: 0; }
+.lead { font-size: 22px; line-height: 1.45; color: #d8d0c6; max-width: 760px; }
+.texto { font-size: 18px; line-height: 1.5; color: var(--suave); }
+.escuro .texto { color: #c9c0b5; }
+
+/* Selo da GVR no canto inferior direito */
+.gvr {
+  position: absolute; right: 84px; bottom: 32px;
+  display: flex; align-items: center; gap: 14px;
+  background: #fff; border: 1px solid var(--borda); border-radius: 12px; padding: 9px 16px;
+}
+.gvr a { display: block; }
+.gvr img { height: 24px; display: block; }
+.gvr img.info7 { height: 30px; }
+.gvr .sep { width: 1px; height: 26px; background: #ddd5ca; }
+.pagina { position: absolute; left: 84px; bottom: 42px; font-size: 13px; color: var(--suave); letter-spacing: 1px; }
+.escuro .pagina { color: #8f867c; }
+
+/* Celular com a tela do sistema */
+.celular { width: 236px; border-radius: 30px; border: 7px solid #0e0d0c; background: #0e0d0c; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28); overflow: hidden; flex: none; }
+.celular img { width: 100%; display: block; border-radius: 23px; }
+.celular.recorte { height: 512px; }
+.celular.recorte img { height: 100%; object-fit: cover; object-position: top; }
+.legenda { text-align: center; font-size: 14px; color: var(--suave); margin-top: 10px; font-weight: 500; }
+
+.duas { display: grid; grid-template-columns: 1fr auto; gap: 56px; align-items: start; margin-top: 34px; }
+.fones { display: flex; gap: 22px; align-items: flex-start; }
+.lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 15px; }
+.lista li { display: grid; grid-template-columns: 30px 1fr; gap: 12px; font-size: 18px; line-height: 1.42; color: var(--suave); }
+.lista li b { color: var(--tinta); font-weight: 600; }
+.lista .n { width: 30px; height: 30px; border-radius: 50%; background: var(--laranja); color: #1b1918; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; margin-top: -1px; }
+
+.cartoes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 40px; }
+.cartao { background: var(--cartao); border: 1px solid var(--borda); border-radius: 16px; padding: 24px 24px 26px; }
+.cartao h3 { font-size: 21px; margin: 0 0 10px; font-weight: 600; }
+.cartao p { font-size: 16.5px; line-height: 1.48; color: var(--suave); }
+.cartao .faixa { width: 38px; height: 6px; border-radius: 3px; margin-bottom: 18px; }
+
+.passos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 34px; }
+.passo { border-top: 2px solid var(--laranja-forte); padding-top: 12px; }
+.passo .num { font-family: 'Fraunces', serif; font-size: 50px; color: var(--laranja-forte); line-height: 1; }
+.passo h3 { font-size: 20px; margin: 10px 0 6px; font-weight: 600; }
+.passo p { font-size: 16px; line-height: 1.45; color: var(--suave); }
+
+.tipos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 40px; }
+.tipo { border-radius: 16px; padding: 26px 24px; color: #fff; min-height: 290px; display: flex; flex-direction: column; }
+.tipo h3 { font-size: 28px; margin: 0 0 6px; font-weight: 700; }
+.tipo .caixa { display: inline-block; align-self: flex-start; font-size: 13px; font-weight: 700; letter-spacing: 0.5px; padding: 5px 10px; border-radius: 20px; background: rgba(255, 255, 255, 0.2); margin-bottom: 16px; }
+.tipo p { font-size: 17px; line-height: 1.48; opacity: 0.95; }
+.tipo .ex { margin-top: auto; font-size: 15px; opacity: 0.85; border-top: 1px solid rgba(255, 255, 255, 0.25); padding-top: 12px; }
+.t-venda { background: var(--verde); }
+.t-saida { background: var(--vermelho); }
+.t-fiado { background: var(--laranja); color: #1b1918; }
+.t-fiado .caixa { background: rgba(0, 0, 0, 0.12); }
+.t-fiado .ex { border-color: rgba(0, 0, 0, 0.2); }
+.t-receber { background: var(--azul); }
+
+.abas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 26px; }
+.aba { display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--borda); font-size: 16.5px; line-height: 1.4; color: var(--suave); }
+.aba b { color: var(--tinta); font-size: 17px; }
+
+.faq { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px; }
+.faq .cartao h3 { font-size: 19px; }
+.faq .cartao p { font-size: 16px; }
+
+.navegador { border-radius: 12px; overflow: hidden; border: 1px solid #3a3633; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35); width: 820px; }
+.navegador .barra { background: #2d2a28; height: 30px; display: flex; align-items: center; gap: 7px; padding: 0 12px; }
+.navegador .barra i { width: 11px; height: 11px; border-radius: 50%; background: #5a5551; }
+.navegador img { display: block; width: 100%; height: 400px; object-fit: cover; object-position: top; }
+
+.capa { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; height: 100%; }
+.capa .logo { width: 132px; margin-bottom: 28px; }
+.destaque { font-family: 'Fraunces', serif; font-size: 25px; font-style: italic; color: var(--laranja); }
+</style>
+</head>
+<body>
+
+<!-- 1 · Capa -->
+<section class="slide escuro">
+  <div class="capa">
+    <div>
+      <img class="logo" src="logo-adega.webp" alt="Adega São Jorge">
+      <p class="rotulo">Manual do sistema · Dezembro de 2026</p>
+      <h1>Adega São Jorge<br><em>caixa, fiado e clientes</em></h1>
+      <p class="lead" style="margin-top:30px">Guia prático para lançar vendas, controlar o fiado, cobrar por Pix e acompanhar o caixa, no celular ou no computador.</p>
+    </div>
+    <div class="celular" style="width:262px"><img src="telas/01-inicio.png" alt=""></div>
+  </div>
+  <div class="gvr"><a href="https://www.tecnologiagvr.com.br" target="_blank" rel="noopener" title="tecnologiagvr.com.br"><img src="gvr.svg" alt="GVR Tecnologia"></a><span class="sep"></span><img class="info7" src="info7-claro.webp" alt="Info7 Tecnologia e Segurança"></div>
+</section>
+
+<!-- 2 · O que faz -->
+<section class="slide">
+  <p class="rotulo">O que o sistema faz</p>
+  <h2>Tudo o que entra, sai e fica pendurado, <em>num lugar só</em></h2>
+  <div class="cartoes">
+    <div class="cartao"><div class="faixa" style="background:var(--verde)"></div><h3>Caixa do dia</h3><p>Vendas e despesas lançadas na hora, com o saldo do dia, do mês e do ano sempre à vista.</p></div>
+    <div class="cartao"><div class="faixa" style="background:var(--laranja)"></div><h3>Fiado sob controle</h3><p>Quem deve, quanto, desde quando. O cliente pode pagar aos poucos e a conta mostra o que falta.</p></div>
+    <div class="cartao"><div class="faixa" style="background:var(--azul)"></div><h3>Cobrança por Pix</h3><p>QR Code e copia e cola gerados na hora, com a filipeta pronta para mandar no WhatsApp.</p></div>
+    <div class="cartao"><div class="faixa" style="background:var(--tinta)"></div><h3>Tudo registrado</h3><p>Cada inclusão, alteração ou exclusão fica no registro com data, hora e quem fez.</p></div>
+  </div>
+  <p class="texto" style="margin-top:38px;max-width:980px">Não precisa cadastrar produtos: o sistema é um organizador financeiro. Você lança valores, e ele soma, separa e avisa.</p>
+  <span class="pagina">2</span><div class="gvr"><a href="https://www.tecnologiagvr.com.br" target="_blank" rel="noopener" title="tecnologiagvr.com.br"><img src="gvr.svg" alt="GVR Tecnologia"></a><span class="sep"></span><img class="info7" src="info7-claro.webp" alt="Info7 Tecnologia e Segurança"></div>
+</section>
+
+<!-- 3 · Acesso e menu -->
+<section class="slide bege">
+  <p class="rotulo">Como acessar</p>
+  <h2>Abra o link, entre com seu e-mail e senha</h2>
+  <div class="duas" style="grid-template-columns:330px 1fr;gap:60px">
+    <ul class="lista">
+      <li><span class="n">1</span><span><b>Abra o endereço</b> do sistema no navegador do celular ou do computador.</span></li>
+      <li><span class="n">2</span><span><b>Entre</b> com o e-mail e a senha cadastrados para você.</span></li>
+      <li><span class="n">3</span><span><b>Dica:</b> no celular, use “Adicionar à tela inicial” para abrir como um aplicativo.</span></li>
+    </ul>
+    <div class="abas">
+      <div class="aba"><b>Início</b><span>Resumo do dia, avisos e atalhos</span></div>
+      <div class="aba"><b>Caixa</b><span>Entradas e saídas mês a mês</span></div>
+      <div class="aba"><b>Fiado</b><span>Quem deve e quanto; cobrar e receber</span></div>
+      <div class="aba"><b>Clientes</b><span>Cadastro com CPF e extrato de cada um</span></div>
+      <div class="aba"><b>Relatórios</b><span>Gráfico do ano e relatório em PDF</span></div>
+      <div class="aba"><b>Ajustes</b><span>Chaves Pix, registro de atividades e backup</span></div>
+    </div>
+  </div>
+  <p class="texto" style="margin-top:34px">No celular, as abas ficam na barra de baixo. No computador, ficam no topo da tela.</p>
+  <span class="pagina">3</span><div class="gvr"><a href="https://www.tecnologiagvr.com.br" target="_blank" rel="noopener" title="tecnologiagvr.com.br"><img src="gvr.svg" alt="GVR Tecnologia"></a><span class="sep"></span><img class="info7" src="info7-claro.webp" alt="Info7 Tecnologia e Segurança"></div>
+</section>
+
+<!-- 4 · Início -->
+<section class="slide">
+  <div class="duas" style="margin-top:0;grid-template-columns:1fr auto">
+    <div>
+      <p class="rotulo">Tela inicial</p>
+      <h2>Abriu, já sabe <em>como está o dia</em></h2>
+      <ul class="lista" style="margin-top:30px">
+        <li><span class="n">1</span><span><b>Atalhos grandes</b> para Venda, Saída, Fiado e Receber.</span></li>
+        <li><span class="n">2</span><span><b>Caixa de hoje:</b> saldo, quanto entrou e saiu, e quanto foi no fiado, separado por forma de pagamento.</span></li>
+        <li><span class="n">3</span><span><b>Saldo do mês</b> e <b>total a receber</b> do fiado.</span></li>
+        <li><span class="n">4</span><span><b>Avisos:</b> quem deve há mais de 30 dias. Toque no aviso para ver quem é.</span></li>
+        <li><span class="n">5</span><span><b>Quem está devendo,</b> com os dias em aberto e o botão <b>Cobrar</b>.</span></li>
+      </ul>
+    </div>
+    <div class="fones">
+      <div><div class="celular recorte"><img src="telas/01-inicio.png" alt=""></div></div>
+      <div><div class="celular recorte"><img src="telas/02-inicio-devedores.png" alt=""></div></div>
+    </div>
+  </div>
+  <span class="pagina">4</span><div class="gvr"><a href="https://www.tecnologiagvr.com.br" target="_blank" rel="noopener" title="tecnologiagvr.com.br"><img src="gvr.svg" alt="GVR Tecnologia"></a><span class="sep"></span><img class="info7" src="info7-claro.webp" alt="Info7 Tecnologia e Segurança"></div>
+</section>
+
+<!-- 5 · Tipos de lançamento -->
+<section class="slide bege">
+  <p class="rotulo">Lançamentos</p>
+  <h2>Quatro tipos de lançamento, <em>cada um com sua cor</em></h2>
+  <div class="tipos">
+    <div class="tipo t-venda"><h3>Venda</h3><span class="caixa">ENTRA NO CAIXA</span><p>Dinheiro que entrou na hora: dinheiro, Pix, débito ou crédito.</p><p class="ex">Ex.: 3 cervejas, R$ 45,90 no dinheiro</p></div>
+    <div class="tipo t-saida"><h3>Saída</h3><span class="caixa">SAI DO CAIXA</span><p>Despesas da adega: fornecedor, gelo, conta de luz.</p><p class="ex">Ex.: Fornecedor de bebidas, R$ 640,00</p></div>
+    <div class="tipo t-fiado"><h3>Fiado</h3><span class="caixa">NÃO ENTRA NO CAIXA</span><p>O cliente levou e vai pagar depois. Soma na conta dele.</p><p class="ex">Ex.: Muringa, 2 cervejas, R$ 100,00</p></div>
+    <div class="tipo t-receber"><h3>Receber</h3><span class="caixa">ENTRA NO CAIXA</span><p>O cliente pagou o fiado, tudo ou uma parte. Abate da dívida.</p><p class="ex">Ex.: Muringa pagou R$ 70,00 no Pix</p></div>
+  </div>
+  <span class="pagina">5</span><div class="gvr"><a href="https://www.tecnologiagvr.com.br" target="_blank" rel="noopener" title="tecnologiagvr.com.br"><img src="gvr.svg" alt="GVR Tecnologia"></a><span class="sep"></span><img class="info7" src="info7-claro.webp" alt="Info7 Tecnologia e Segurança"></div>
+</section>
+
+<!-- 6 · Passo a passo -->
+<section class="slide">
+  <div class="duas" style="margin-top:0;grid-template-columns:1fr auto;gap:40px">
+    <div>
+      <p class="rotulo">Passo a passo</p>
+      <h2>Uma venda lançada <em>em quatro toques</em></h2>
+      <ul class="lista" style="margin-top:30px">
+        <li><span class="n">1</span><span>Toque em <b>+ Venda</b> (no Início, no Caixa ou no botão laranja “+”).</span></li>
+        <li><span class="n">2</span><span>Digite o <b>valor</b> e, se quiser, uma descrição.</span></li>
+        <li><span class="n">3</span><span>Escolha a <b>forma de pagamento</b> e toque em <b>Salvar</b>.</span></li>
+        <li><span class="n">4</span><span>Confira o resumo e toque em <b>Sim</b>. Aparece a confirmação “Lançamento salvo!”.</span></li>
+      </ul>
+      <p class="texto" style="margin-top:26px">Tocou em <b>Não</b>? Volta para o formulário para corrigir. Use <b>Salvar e lançar outro</b> para várias vendas seguidas.</p>
+    </div>
+    <div class="fones" style="gap:16px">
+      <div><div class="celular recorte" style="width:210px;height:456px"><img src="telas/03-lancar-venda.png" alt=""></div><p class="legenda">Preencher</p></div>
+      <div><div class="celular recorte" style="width:210px;height:456px"><img src="telas/04-confirmar.png" alt="" style="object-position:bottom"></div><p class="legenda">Confirmar</p></div>
+    </div>
+  </div>
+  <span class="pagina">6</span><div class="gvr"><a href="https://www.tecnologiagvr.com.br" target="_blank" rel="noopener" title="tecnologiagvr.com.br"><img src="gvr.svg" alt="GVR Tecnologia"></a><span class="sep"></span><img class="info7" src="info7-claro.webp" alt="Info7 Tecnologia e Segurança"></div>
+</section>
+
+<!-- 7 · Fiado -->
+<section class="slide bege">
+  <div class="duas" style="margin-top:0">
+    <div>
+      <p class="rotulo">Fiado</p>
+      <h2>Marcou fiado, <em>ficou na conta</em></h2>
+      <ul class="lista" style="margin-top:30px">
+        <li><span class="n">1</span><span>Toque em <b>+ Fiado</b> e digite o <b>nome ou o CPF</b> do cliente. A lista só aparece depois que você digita.</span></li>
+        <li><span class="n">2</span><span>Cliente novo? Toque em <b>Cadastrar</b> e informe <b>nome e CPF</b> (obrigatório).</span></li>
+        <li><span class="n">3</span><span>A aba <b>Fiado</b> mostra cada conta em aberto, com os itens e o total a receber.</span></li>
+        <li><span class="n">4</span><span>Pagou uma parte? A conta fica como <b>PAGOU PARTE</b> e continua pendente até zerar.</span></li>
+      </ul>
+    </div>
+    <div class="fones">
+      <div><div class="celular recorte"><img src="telas/06-fiado-busca.png" alt="" style="object-position:0 40%"></div><p class="legenda">Buscar o cliente</p></div>
+      <div><div class="celular recorte"><img src="telas/10-fiado.png" alt=""></div><p class="legenda">Contas em aberto</p></div>
+    </div>
+  </div>
+  <span class="pagina">7</span><div class="gvr"><a href="https://www.tecnologiagvr.com.br" target="_blank" rel="noopener" title="tecnologiagvr.com.br"><img src="gvr.svg" alt="GVR Tecnologia"></a><span class="sep"></span><img class="info7" src="info7-claro.webp" alt="Info7 Tecnologia e Segurança"></div>
+</section>
+
+<!-- 8 · Receber -->
+<section class="slide">
+  <div class="duas" style="margin-top:0">
+    <div>
+      <p class="rotulo">Receber</p>
+      <h2>O cliente pagou? <em>Registre em Receber</em></h2>
+      <ul class="lista" style="margin-top:30px">
+        <li><span class="n">1</span><span>Toque em <b>Receber</b> e escolha o cliente. Só aparece quem está devendo.</span></li>
+        <li><span class="n">2</span><span>Digite quanto ele pagou. O sistema mostra a <b>dívida atual</b> e <b>quanto vai ficar</b>.</span></li>
+        <li><span class="n">3</span><span>Vai pagar tudo? Toque em <b>Quitar tudo</b>.</span></li>
+        <li><span class="n">4</span><span>O valor entra no caixa do dia e abate da conta. O <b>extrato</b> do cliente mostra cada fiado e cada pagamento, com o saldo linha a linha.</span></li>
+      </ul>
+    </div>
+    <div class="fones">
+      <div><div class="celular recorte"><img src="telas/07-receber.png" alt="" style="object-position:0 30%"></div><p class="legenda">Receber pagamento</p></div>
+      <div><div class="celular recorte"><img src="telas/13-extrato.png" alt="" style="object-position:0 20%"></div><p class="legenda">Extrato do cliente</p></div>
+    </div>
+  </div>
+  <span class="pagina">8</span><div class="gvr"><a href="https://www.tecnologiagvr.com.br" target="_blank" rel="noopener" title="tecnologiagvr.com.br"><img src="gvr.svg" alt="GVR Tecnologia"></a><span class="sep"></span><img class="info7" src="info7-claro.webp" alt="Info7 Tecnologia e Segurança"></div>
+</section>
+
+<!-- 9 · Pix -->
+<section class="slide escuro">
+  <div class="duas" style="margin-top:0">
+    <div>
+      <p class="rotulo">Cobrar com Pix</p>
+      <h2>A cobrança pronta <em>para mandar no WhatsApp</em></h2>
+      <ul class="lista" style="margin-top:30px">
+        <li><span class="n">1</span><span style="color:#c9c0b5">Toque em <b style="color:#fff">Cobrar</b> (Início) ou <b style="color:#fff">Gerar Pix</b> (Fiado).</span></li>
+        <li><span class="n">2</span><span style="color:#c9c0b5">Escolha <b style="color:#fff">em qual chave Pix receber</b>. A chave padrão já vem marcada.</span></li>
+        <li><span class="n">3</span><span style="color:#c9c0b5">Ajuste o <b style="color:#fff">valor</b>. Dá para cobrar só uma parte da dívida.</span></li>
+        <li><span class="n">4</span><span style="color:#c9c0b5"><b style="color:#fff">Enviar no WhatsApp</b> manda a filipeta com o QR Code. Ou use <b style="color:#fff">Copiar código</b>.</span></li>
+      </ul>
+      <p class="texto" style="margin-top:26px">Quando o dinheiro cair, registre em <b style="color:#fff">Receber</b> para baixar da conta.</p>
+    </div>
+    <div class="fones">
+      <div><div class="celular recorte"><img src="telas/11-pix.png" alt=""></div></div>
+      <div><div class="celular recorte"><img src="telas/12-pix-codigo.png" alt="" style="object-position:bottom"></div></div>
+    </div>
+  </div>
+  <span class="pagina">9</span><div class="gvr"><a href="https://www.tecnologiagvr.com.br" target="_blank" rel="noopener" title="tecnologiagvr.com.br"><img src="gvr.svg" alt="GVR Tecnologia"></a><span class="sep"></span><img class="info7" src="info7-claro.webp" alt="Info7 Tecnologia e Segurança"></div>
+</section>
+
+<!-- 10 · Caixa -->
+<section class="slide">
+  <div class="duas" style="margin-top:0">
+    <div>
+      <p class="rotulo">Caixa</p>
+      <h2>O ano inteiro, <em>mês a mês</em></h2>
+      <ul class="lista" style="margin-top:30px">
+        <li><span class="n">1</span><span>Cada mês mostra o total de <b>entradas</b> (verde) e <b>saídas</b> (vermelho). O mês atual fica em laranja.</span></li>
+        <li><span class="n">2</span><span>Toque no mês para ver cada lançamento, os totais e o <b>saldo do mês</b>.</span></li>
+        <li><span class="n">3</span><span>Errou? Use o <b>lápis</b> para corrigir ou a <b>lixeira</b> para excluir.</span></li>
+        <li><span class="n">4</span><span>Use as setas ao lado do ano para ver <b>anos anteriores</b>.</span></li>
+      </ul>
+    </div>
+    <div class="fones">
+      <div><div class="celular recorte"><img src="telas/08-caixa-meses.png" alt=""></div><p class="legenda">Meses do ano</p></div>
+      <div><div class="celular recorte"><img src="telas/09-mes-aberto.png" alt=""></div><p class="legenda">Mês aberto</p></div>
+    </div>
+  </div>
+  <span class="pagina">10</span><div class="gvr"><a href="https://www.tecnologiagvr.com.br" target="_blank" rel="noopener" title="tecnologiagvr.com.br"><img src="gvr.svg" alt="GVR Tecnologia"></a><span class="sep"></span><img class="info7" src="info7-claro.webp" alt="Info7 Tecnologia e Segurança"></div>
+</section>
+
+<!-- 11 · Clientes -->
+<section class="slide bege">
+  <div class="duas" style="margin-top:0">
+    <div>
+      <p class="rotulo">Clientes</p>
+      <h2>Cada cliente com <em>nome e CPF</em></h2>
+      <ul class="lista" style="margin-top:30px">
+        <li><span class="n">1</span><span>O <b>CPF é obrigatório</b>: é o que identifica o cliente sem confusão de nomes parecidos.</span></li>
+        <li><span class="n">2</span><span>O sistema confere o CPF na hora e avisa se ele <b>já está cadastrado</b> para outra pessoa.</span></li>
+        <li><span class="n">3</span><span>Busque por <b>nome ou CPF</b>. Toque no cliente para ver o extrato.</span></li>
+        <li><span class="n">4</span><span>Cliente que não compra mais pode ser <b>desativado</b> sem perder o histórico.</span></li>
+      </ul>
+    </div>
+    <div class="fones">
+      <div><div class="celular recorte"><img src="telas/14-clientes.png" alt=""></div><p class="legenda">Lista de clientes</p></div>
+      <div><div class="celular recorte"><img src="telas/15-cpf-repetido.png" alt="" style="object-position:bottom"></div><p class="legenda">Aviso de CPF repetido</p></div>
+    </div>
+  </div>
+  <span class="pagina">11</span><div class="gvr"><a href="https://www.tecnologiagvr.com.br" target="_blank" rel="noopener" title="tecnologiagvr.com.br"><img src="gvr.svg" alt="GVR Tecnologia"></a><span class="sep"></span><img class="info7" src="info7-claro.webp" alt="Info7 Tecnologia e Segurança"></div>
+</section>
+
+<!-- 12 · Relatórios -->
+<section class="slide">
+  <div class="duas" style="margin-top:0">
+    <div>
+      <p class="rotulo">Relatórios</p>
+      <h2>O resultado do ano <em>num toque</em></h2>
+      <ul class="lista" style="margin-top:30px">
+        <li><span class="n">1</span><span><b>Entradas, saídas e resultado</b> do ano escolhido.</span></li>
+        <li><span class="n">2</span><span><b>Gráfico</b> mês a mês para comparar o movimento.</span></li>
+        <li><span class="n">3</span><span>Quanto entrou em <b>dinheiro, Pix, débito e crédito</b>.</span></li>
+        <li><span class="n">4</span><span><b>Gerar PDF</b>: relatório completo com todos os lançamentos. No celular, já abre para compartilhar.</span></li>
+      </ul>
+    </div>
+    <div class="fones">
+      <div><div class="celular recorte"><img src="telas/16-relatorios.png" alt=""></div></div>
+    </div>
+  </div>
+  <span class="pagina">12</span><div class="gvr"><a href="https://www.tecnologiagvr.com.br" target="_blank" rel="noopener" title="tecnologiagvr.com.br"><img src="gvr.svg" alt="GVR Tecnologia"></a><span class="sep"></span><img class="info7" src="info7-claro.webp" alt="Info7 Tecnologia e Segurança"></div>
+</section>
+
+<!-- 13 · Ajustes -->
+<section class="slide bege">
+  <div class="duas" style="margin-top:0">
+    <div>
+      <p class="rotulo">Ajustes</p>
+      <h2>Chaves Pix e <em>registro de atividades</em></h2>
+      <ul class="lista" style="margin-top:30px">
+        <li><span class="n">1</span><span><b>Chaves Pix:</b> cadastre quantas quiser, com um apelido, e escolha a <b>padrão</b> (estrela).</span></li>
+        <li><span class="n">2</span><span><b>Registro de atividades:</b> toque em <b>Ver completo</b> para ver tudo o que foi criado, alterado ou excluído, com data, hora e quem fez.</span></li>
+        <li><span class="n">3</span><span>Filtre por <b>Exclusões</b> para descobrir quem apagou algo e quando. O registro <b>não pode ser apagado</b>.</span></li>
+        <li><span class="n">4</span><span><b>Baixar backup:</b> uma cópia de segurança com clientes e lançamentos.</span></li>
+      </ul>
+    </div>
+    <div class="fones">
+      <div><div class="celular recorte"><img src="telas/17-ajustes.png" alt=""></div><p class="legenda">Chaves Pix</p></div>
+      <div><div class="celular recorte"><img src="telas/19-log-exclusoes.png" alt="" style="object-position:bottom"></div><p class="legenda">Quem excluiu e quando</p></div>
+    </div>
+  </div>
+  <span class="pagina">13</span><div class="gvr"><a href="https://www.tecnologiagvr.com.br" target="_blank" rel="noopener" title="tecnologiagvr.com.br"><img src="gvr.svg" alt="GVR Tecnologia"></a><span class="sep"></span><img class="info7" src="info7-claro.webp" alt="Info7 Tecnologia e Segurança"></div>
+</section>
+
+<!-- 14 · No computador -->
+<section class="slide escuro">
+  <p class="rotulo">No computador</p>
+  <h2>O mesmo sistema, <em>na tela grande</em></h2>
+  <div style="display:grid;grid-template-columns:820px 1fr;gap:40px;margin-top:34px;align-items:start">
+    <div class="navegador"><div class="barra"><i></i><i></i><i></i></div><img src="telas/20-pc-inicio.png" alt=""></div>
+    <p class="texto" style="font-size:19px">Abra o mesmo endereço no computador e entre com o mesmo e-mail. Os dados são os mesmos do celular: o que for lançado num aparece no outro.</p>
+  </div>
+  <span class="pagina">14</span><div class="gvr"><a href="https://www.tecnologiagvr.com.br" target="_blank" rel="noopener" title="tecnologiagvr.com.br"><img src="gvr.svg" alt="GVR Tecnologia"></a><span class="sep"></span><img class="info7" src="info7-claro.webp" alt="Info7 Tecnologia e Segurança"></div>
+</section>
+
+<!-- 15 · Dúvidas -->
+<section class="slide">
+  <p class="rotulo">Dúvidas rápidas</p>
+  <h2>O que fazer quando…</h2>
+  <div class="faq">
+    <div class="cartao"><h3>Lancei um valor errado</h3><p>Abra o mês no Caixa (ou o extrato do cliente) e toque no lápis para corrigir. A mudança fica no registro de atividades.</p></div>
+    <div class="cartao"><h3>O cliente pagou só uma parte</h3><p>Use Receber com o valor pago. A conta continua aberta, como “Pagou parte”, até zerar.</p></div>
+    <div class="cartao"><h3>Fiado entra no caixa?</h3><p>Não. O fiado só soma na conta do cliente. O dinheiro entra no caixa quando você registra o Receber.</p></div>
+    <div class="cartao"><h3>Alguém apagou um lançamento</h3><p>Ajustes → Registro de atividades → Ver completo → Exclusões. Mostra o que era, quem apagou e quando.</p></div>
+    <div class="cartao"><h3>O cliente não tem CPF à mão</h3><p>O CPF é obrigatório para cadastrar. Peça o número antes de marcar o primeiro fiado.</p></div>
+    <div class="cartao"><h3>Quero cobrar em outra chave Pix</h3><p>Na janela Cobrar via Pix, toque na chave desejada. Para trocar a padrão, use a estrela em Ajustes.</p></div>
+  </div>
+  <span class="pagina">15</span><div class="gvr"><a href="https://www.tecnologiagvr.com.br" target="_blank" rel="noopener" title="tecnologiagvr.com.br"><img src="gvr.svg" alt="GVR Tecnologia"></a><span class="sep"></span><img class="info7" src="info7-claro.webp" alt="Info7 Tecnologia e Segurança"></div>
+</section>
+
+<!-- 16 · Encerramento -->
+<section class="slide escuro">
+  <div style="display:flex;flex-direction:column;justify-content:flex-end;height:100%">
+    <img src="logo-adega.webp" alt="Adega São Jorge" style="width:120px;margin-bottom:30px">
+    <h1 style="font-size:84px">Caixa em dia.<br><em>Fiado sob controle.</em></h1>
+    <p class="lead" style="margin-top:28px">Dúvidas ou sugestões sobre o sistema? Fale com a GVR Tecnologia.</p>
+  </div>
+  <div class="gvr"><a href="https://www.tecnologiagvr.com.br" target="_blank" rel="noopener" title="tecnologiagvr.com.br"><img src="gvr.svg" alt="GVR Tecnologia"></a><span class="sep"></span><img class="info7" src="info7-claro.webp" alt="Info7 Tecnologia e Segurança"></div>
+</section>
+
+<script>
+// Na tela, reduz os slides para caber na largura da janela (na impressão ficam em 1280×720).
+const ajustar = () => { document.body.style.zoom = Math.min(1, (innerWidth - 24) / 1280) }
+if (!matchMedia('print').matches) { ajustar(); addEventListener('resize', ajustar) }
+</script>
+</body>
+</html>
